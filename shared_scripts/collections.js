@@ -18,7 +18,11 @@
 //               work of one person, todo B360.7: a click sets the facet "Person" of the panel "Filters", a second click takes it
 //               away; no members, never a list in lists= and never a pill under "► Tags" of a card)
 //     stops     kind "tour" only (todo B994.3; specification reports/2026-11-10 Explore Kollektionen/spec.md, 1.6, with the level
-//               of B994): the stops of the path in their order, [{ title, text, level, state }]: title English and short; text
+//               of B994): the stops of the path in their order, [{ short, title, text, level, state, strand?, claimed? }]: short
+//               the name of the stop in the row of the bar, one to three words (todo B1397, decision 1 a; the shape of the kind of
+//               its node stands before it); title English and short; strand optional, the strand of a path in several strands
+//               (the title of the group of stops in the row); claimed optional, true from the first stop with only claimed
+//               material on (the row marks the boundary, todo B1397, B1400); text
 //               English, two to four sentences, what one sees there and what is surprising about it, HTML only for <sub>, <sup>,
 //               <i>; level one of LEVELS of shared_scripts/area-tour.js (world map, area, node, Lean, proof graph, section, step,
 //               list, relation); state the state of the page as an object with the names of the parameters of the address
@@ -119,48 +123,91 @@ window.COLLECTIONS = {
     // Einstieg/brainstorming.md, section 3 V1); the stops are checked by tests/check-tour-stops.js
     { id: "infinitely-many-primes", kind: "tour", group: "paths", title: "Infinitely many primes", line: "From Euclid's theorem to the key step of the prime number theorem",
       stops: [
-        { title: "The map of mathematics", level: "world map", state: { show: "statements" },
+        { short: "The map", title: "The map of mathematics", level: "world map", state: { show: "statements" },
           text: "Each dot on the world map is a statement, a theorem or a conjecture, placed in the area of mathematics it belongs to. This path starts with the whole map and ends at a single step of a proof about prime numbers." },
-        { title: "Elementary number theory", level: "area", state: { show: "statements", focus: "elementary-number-theory" },
+        { short: "Number theory", title: "Elementary number theory", level: "area", state: { show: "statements", focus: "elementary-number-theory" },
           text: "The area of the integers and their divisibility: primes, congruences, greatest common divisors. Many of its statements can be explained to a schoolchild; some of them took centuries to prove, and others are still open." },
-        { title: "Infinitude of primes", level: "node", state: { show: "statements", node: "t|ent:infinitely-many-primes" },
+        { short: "Infinitude of primes", title: "Infinitude of primes", level: "node", state: { show: "statements", node: "t|ent:infinitely-many-primes" },
           text: "Euclid's theorem: there are infinitely many primes. The card lists seven proofs, from Euclid's prime factor of n! + 1 to Furstenberg's topology on the integers. Why does one statement have so many proofs? Each of them shows a different reason why the primes cannot run out." },
-        { title: "Its statement in Lean", level: "Lean", state: { show: "statements", node: "t|ent:infinitely-many-primes", lean: "1" },
+        { short: "In Lean", title: "Its statement in Lean", level: "Lean", state: { show: "statements", node: "t|ent:infinitely-many-primes", lean: "1" },
           text: "The same theorem as Mathlib states it in Lean 4: for every natural number n there is a prime p with n ≤ p. “Infinitely many” has become “beyond every bound”, a form a machine can check, and Mathlib contains a complete proof of it." },
-        { title: "Euler's proof as a graph", level: "proof graph", state: { theorem: "ent:infinitely-many-primes", proofs: "ent:infinitely-many-primes:2", rec: "B" },
+        { short: "Euler's proof", title: "Euler's proof as a graph", level: "proof graph", state: { theorem: "ent:infinitely-many-primes", proofs: "ent:infinitely-many-primes:2", rec: "B" },
           text: "Euler's proof of 1737, read from a written text, in three steps. The product of 1/(1 − 1/p) over all primes equals the harmonic series, which diverges; finitely many primes would give a finite product. The core step, marked red, multiplies out the factors of all primes: unique prime factorization becomes an identity of analysis." },
-        { title: "Prime number theorem", level: "node", state: { show: "statements", node: "t|ar:prime-number-theorem" },
+        { short: "Prime number theorem", title: "Prime number theorem", level: "node", state: { show: "statements", node: "t|ar:prime-number-theorem" },
           text: "Euclid's theorem says that the primes never run out; the prime number theorem says how many there are: π(x), the number of primes up to x, is asymptotic to x/log x. Gauss and Legendre guessed it from tables of primes, and Hadamard and de La Vallée Poussin proved it in 1896 with the zeta function. The card lists five proofs." },
-        { title: "The key step of the elementary proof", level: "step", state: { theorem: "ar:prime-number-theorem", proofs: "ar:prime-number-theorem:4", rec: "B", step: "3" },
+        { short: "Key step", title: "The key step of the elementary proof", level: "step", state: { theorem: "ar:prime-number-theorem", proofs: "ar:prime-number-theorem:4", rec: "B", step: "3" },
           text: "In 1949 Selberg and Erdős proved the theorem without complex analysis, which many experts had thought unlikely. In the graph read from Erdős's paper the core step, marked red, shows that θ(x/p) behaves as expected for almost all primes p, where θ(x) is the sum of log p over the primes p ≤ x. Before it Selberg's formula gives only averages over the primes; after it the rest is a choice of good primes and of intervals of bad primes." },
       ] },
     { id: "fermat-to-wiles", kind: "tour", group: "paths", title: "From Fermat's margin to Wiles", line: "Fermat's Last Theorem and the modularity behind its proof",
       stops: [
-        { title: "The map of mathematics", level: "world map", state: { show: "statements" },
+        { short: "The map", title: "The map of mathematics", level: "world map", state: { show: "statements" },
           text: "Fermat's Last Theorem is a statement about whole numbers, but its proof runs through elliptic curves, modular forms and Galois representations. This path follows it from the whole map into its proof graph, down to one step of Taylor and Wiles." },
-        { title: "Diophantine number theory", level: "area", state: { show: "statements", focus: "diophantine-number-theory" },
+        { short: "Diophantine", title: "Diophantine number theory", level: "area", state: { show: "statements", focus: "diophantine-number-theory" },
           text: "The area of equations to be solved in whole or rational numbers. Its statements are often short, while their proofs can reach far into algebraic geometry and the theory of modular forms." },
-        { title: "Fermat's Last Theorem", level: "node", state: { show: "statements", node: "t|dio:fermat-last-theorem" },
+        { short: "Fermat", title: "Fermat's Last Theorem", level: "node", state: { show: "statements", node: "t|dio:fermat-last-theorem" },
           text: "For n ≥ 3 there are no positive integers a, b, c with a<sup>n</sup> + b<sup>n</sup> = c<sup>n</sup>. Fermat noted it in the margin of his copy of Diophantus, with a proof that the margin was too small to hold; the first proof came from Wiles, with Taylor, in 1994. The card shows that it is built on the modularity of semistable elliptic curves, a statement that seems to have nothing to do with the equation." },
-        { title: "The proof as a graph of sections", level: "proof graph", state: { theorem: "dio:fermat-last-theorem", rec: "B" },
+        { short: "Proof graph", title: "The proof as a graph of sections", level: "proof graph", state: { theorem: "dio:fermat-last-theorem", rec: "B" },
           text: "The proof graph read from the survey of Darmon, Diamond and Taylor has about a hundred steps and opens with one box per section: deformations of Galois representations, Hecke algebras, Wiles' numerical criterion, the Taylor–Wiles theorem, the modularity lifting theorem. The last section has only three steps: a solution would give the Frey curve, whose level can be lowered to 2, and there is no modular form of weight 2 and level 2." },
-        { title: "Modularity lifting", level: "section", state: { theorem: "dio:fermat-last-theorem", rec: "B", sections: "Modularity lifting theorem" },
+        { short: "Modularity lifting", title: "Modularity lifting", level: "section", state: { theorem: "dio:fermat-last-theorem", rec: "B", sections: "Modularity lifting theorem" },
           text: "The section that proves modularity: a Galois representation of the right type whose reduction mod ℓ is modular comes from a modular form. Its steps, grouped by the sections of the text, compare the universal deformation ring R with the Hecke algebra T; the last one identifies the representation with that of a newform through R = T. This is the bridge from elliptic curves to modular forms." },
-        { title: "Patching Hecke algebras", level: "step", state: { theorem: "dio:fermat-last-theorem", rec: "B", sections: "Taylor–Wiles theorem: minimal Hecke algebras are complete intersections|5.10 J-structures", step: "69" },
+        { short: "Patching", title: "Patching Hecke algebras", level: "step", state: { theorem: "dio:fermat-last-theorem", rec: "B", sections: "Taylor–Wiles theorem: minimal Hecke algebras are complete intersections|5.10 J-structures", step: "69" },
           text: "The step of Taylor and Wiles that closed the gap in Wiles' first argument of 1993: choose sets Q<sub>n</sub> of auxiliary primes q ≡ 1 mod ℓ<sup>n</sup> and patch the Hecke algebras T<sub>Q<sub>n</sub></sub> together in the limit. It shows that R<sub>∅</sub> → T<sub>∅</sub> is an isomorphism of complete intersections in the minimal case, the case the modularity lifting theorem starts from." },
       ] },
-    { id: "riemann-hypotheses-path", kind: "tour", group: "paths", title: "The Riemann hypothesis", line: "The Riemann hypothesis, its analogue over finite fields, and what follows from it",
+    // the two paths for Andreas Holmström (todo B1397; user, 19 December 2026: "B1397 wie empfohlen", decision 4 a): the path
+    // from Leibniz's series to the Riemann hypotheses takes the place of the path "The Riemann hypothesis" (riemann-hypotheses-path),
+    // whose stops on the analogue over finite fields went into it; the path to arithmetic tensor geometry follows the derivation
+    // graph of todo B1400 in two strands (field strand) and marks the claimed material (field claimed)
+    { id: "l-functions-path", kind: "tour", group: "paths", title: "From Leibniz's series to the Riemann hypotheses", line: "How special values and zeros of L-functions became a centre of number theory",
       stops: [
-        { title: "The Riemann hypothesis and what follows from it", level: "list", state: { show: "statements,conjectures,edges", lists: "riemann-hypothesis", allnodes: "1", explore: "riemann-hypothesis" },
-          text: "The list shows the Riemann hypothesis and the statements whose known proof assumes it; arrows lead from the hypothesis to the statements that use it. Many results of number theory are proved only under it, so their proofs are complete only once the hypothesis is proved." },
-        { title: "Riemann hypothesis", level: "node", state: { show: "statements,conjectures", node: "t|ar:riemann-hypothesis" },
-          text: "Every nontrivial zero of the Riemann zeta function has real part 1/2. Riemann stated it in 1859; by von Koch it is equivalent to the number of primes up to x differing from li(x) by at most about √x log x. The card marks its only proof as claimed: announced in November 2026 by Levent Alpöge, found with Claude and formalized in Lean, but not yet confirmed by experts." },
-        { title: "The analogue over finite fields", level: "relation", state: { show: "statements,conjectures,edges", analogy: "ag:deligne-riemann-hypothesis~ar:riemann-hypothesis" },
-          text: "The zeta function of a variety over a finite field is the counterpart of the Riemann zeta function, an analogy Weil made precise around 1940. There the analogue of the Riemann hypothesis is a theorem: Weil proved it for curves, Deligne in 1974 for all smooth projective varieties. Many mathematicians take the proved analogue as evidence for the original." },
-        { title: "Hasse–Weil bound", level: "node", state: { show: "statements,conjectures", node: "t|ag:hasse-weil-bound" },
-          text: "For a smooth projective curve of genus g over the field with q elements, the number of its points differs from q + 1 by at most 2g√q. Over all finite extensions together this is the Riemann hypothesis for the zeta function of the curve; it generalizes Hasse's theorem for elliptic curves. The card lists four proofs, among them Stepanov's elementary method and the special case of Deligne's theorem." },
-        { title: "Proved if it holds", level: "relation", state: { show: "statements,conjectures", node: "t|ar:riemann-hypothesis", ndir: "out", via: "proof" },
-          text: "Arrows now lead from the Riemann hypothesis to the statements whose proofs use it: the Lindelöf hypothesis, the error term π(x) = li(x) + O(√x log x) in the prime number theorem, and prime gaps of order √p log p. Each of them is proved on the condition that the Riemann hypothesis holds; a confirmed proof of it would make them all theorems at once." },
+        { short: "Leibniz", title: "Leibniz formula for π", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ana:leibniz-pi-series" },
+          text: "1 − 1/3 + 1/5 − 1/7 + … = π/4. Read today, this is the first special value of an L-function: the L-function of the character modulo 4 at s = 1. The path starts here and ends with conjectures about L-functions of every kind." },
+        { short: "Basel", title: "Basel problem", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ana:basel-problem" },
+          text: "The sum of the reciprocals of the squares is π²/6; Euler found it in 1734. It is the value at s = 2 of the zeta function ζ(s) = 1 + 1/2<sup>s</sup> + 1/3<sup>s</sup> + …, which Euler studied for real s." },
+        { short: "Euler product", title: "Euler product of the zeta function", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ar:euler-product-zeta" },
+          text: "In 1737 Euler wrote ζ(s) as a product over all primes p of 1/(1 − p<sup>−s</sup>). Unique prime factorization becomes an identity of analysis, and from then on the zeta function carries information about the primes." },
+        { short: "Functional equation", title: "Analytic continuation and functional equation of ζ", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ar:zeta-functional-equation" },
+          text: "In 1859 Riemann extended ζ to all complex s except s = 1 and found a symmetry between s and 1 − s. Its nontrivial zeros lie in the strip 0 < Re s < 1, symmetric about the line Re s = 1/2." },
+        { short: "Riemann hypothesis", title: "Riemann hypothesis", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ar:riemann-hypothesis" },
+          text: "Every nontrivial zero of ζ has real part 1/2. By von Koch it is equivalent to π(x), the number of primes up to x, differing from li(x) by at most about √x log x. The card shows the state of its claimed proof." },
+        { short: "Dirichlet, GRH", title: "Dirichlet L-functions and the generalized Riemann hypothesis", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ar:generalized-riemann-hypothesis" },
+          text: "Replacing 1/n<sup>s</sup> by χ(n)/n<sup>s</sup> with a Dirichlet character χ gives L(s, χ); Leibniz's series is L(1, χ) for the character modulo 4. Dirichlet used these functions in 1837 to show that every arithmetic progression a, a + q, a + 2q, … with gcd(a, q) = 1 contains infinitely many primes. The generalized Riemann hypothesis says that their nontrivial zeros, too, have real part 1/2." },
+        { short: "Hasse", title: "Hasse's theorem on elliptic curves over finite fields", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ar:hasse-bound" },
+          text: "For an elliptic curve over the field with q elements, the number of points differs from q + 1 by at most 2√q (Hasse, 1933). This is the Riemann hypothesis for the zeta function of the curve, the first case in which an analogue was proved." },
+        { short: "Weil, Deligne", title: "Weil conjectures", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ag:weil-conjectures" },
+          text: "Weil conjectured in 1949 that the zeta function of a smooth projective variety over a finite field is rational, satisfies a functional equation and has its zeros where the Riemann hypothesis predicts. Dwork proved rationality in 1960, Grothendieck built étale cohomology for the rest, and Deligne proved the analogue of the Riemann hypothesis in 1974." },
+        { short: "Modularity", title: "Modularity theorem", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ar:modularity-theorem" },
+          text: "The L-function of an elliptic curve over ℚ, built from its numbers of points modulo every prime, is the L-function of a modular form (Wiles, Taylor–Wiles, Breuil–Conrad–Diamond–Taylor, 2001). Only through this is it known to extend to the whole complex plane." },
+        { short: "Langlands", title: "Langlands reciprocity conjecture", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ant:langlands-reciprocity-conjecture" },
+          text: "From 1967 Langlands conjectured that every L-function of arithmetic origin is the L-function of an automorphic form. Modularity of elliptic curves is one case; class field theory, with the L-functions of Dirichlet and Hecke, is the case of GL<sub>1</sub>." },
+        { short: "BSD", title: "Birch and Swinnerton-Dyer conjecture", level: "node", state: { show: "concepts,statements,conjectures,theories", node: "t|ar:bsd-conjecture" },
+          text: "Birch and Swinnerton-Dyer conjectured in the 1960s that the rank of the group of rational points of an elliptic curve equals the order of vanishing of its L-function at s = 1. The path ends where it began: with an L-function at s = 1." },
+      ] },
+    { id: "arithmetic-tensor-geometry-path", kind: "tour", group: "paths", title: "Arithmetic tensor geometry", line: "Two strands, tensors and number theory, meet in a claimed new theory; then what is claimed from it",
+      stops: [
+        { short: "Strassen 1969", title: "Strassen's algorithm", level: "node", strand: "Tensors", state: { show: "concepts,statements,conjectures,theories", node: "t|cc:strassen-algorithm" },
+          text: "In 1969 Strassen multiplied two 2 × 2 matrices with 7 multiplications instead of 8. Applied recursively, this multiplies n × n matrices in about n<sup>2.81</sup> steps instead of n<sup>3</sup>. How few multiplications suffice became a question about tensors." },
+        { short: "Tensor rank", title: "Tensor rank", level: "node", strand: "Tensors", state: { show: "concepts,statements,conjectures,theories", node: "c|la:tensor-rank" },
+          text: "The tensor rank of T in U ⊗ V ⊗ W is the least number of pure tensors u ⊗ v ⊗ w whose sum is T. For matrices it is the usual rank; the exponent of matrix multiplication is determined by the tensor rank of the matrix multiplication tensor." },
+        { short: "Asymptotic spectrum", title: "Theory of asymptotic spectra of tensors", level: "node", strand: "Tensors", state: { show: "concepts,statements,conjectures,theories", node: "y|la:asymptotic-spectrum-theory" },
+          text: "Strassen asked when a power of one tensor restricts to a power of another, up to a sublinear loss. His spectral theorem reduces this to the asymptotic spectrum: the monotone, multiplicative and additive real functions on tensors." },
+        { short: "Ostrowski", title: "Ostrowski's theorem", level: "node", strand: "Number theory", state: { show: "concepts,statements,conjectures,theories", node: "t|ant:ostrowski-theorem" },
+          text: "Every nontrivial absolute value on ℚ is equivalent to the usual one or to a p-adic one |x|<sub>p</sub>, which measures how often p divides x (Ostrowski, 1916). Each prime is as much a place of ℚ as the real line." },
+        { short: "Product formula", title: "Product formula", level: "node", strand: "Number theory", state: { show: "concepts,statements,conjectures,theories", node: "t|ant:product-formula" },
+          text: "For every nonzero rational number x, the usual absolute value |x| times all the p-adic values |x|<sub>p</sub> is 1: the primes and the real line balance each other. The same holds in every number field over all its places, with normalized absolute values." },
+        { short: "Places", title: "Places of a number field", level: "node", strand: "Number theory", state: { show: "concepts,statements,conjectures,theories", node: "c|ant:place" },
+          text: "A place of a number field is a class of absolute values, archimedean or p-adic; completing at a place gives the real or complex numbers or a p-adic field. Number theory often works with all places at once." },
+        { short: "Euclidean prices", title: "Euclidean tensor geometry", level: "node", strand: "Tensors", claimed: true, state: { show: "concepts,statements,conjectures,theories", node: "y|la:euclidean-tensor-geometry" },
+          text: "From here on the material is claimed. The indices of a tensor are placed at points of a real Hilbert space, and the tensor is measured by prices from Strassen's spectrum: a wire costs its length, and a bit shared among finitely many sites costs the mean width of their convex hull. Claimed by an unnamed internal OpenAI model in November 2026; no expert has checked it yet." },
+        { short: "Two-error bound", title: "Two-error bound for planar tensor functionals", level: "node", strand: "Tensors", claimed: true, state: { show: "concepts,statements,conjectures,theories", node: "t|dio:two-error-bound" },
+          text: "The claimed bound says that an approximation with a small error and an error divisible by a power of 2 cannot be much cheaper than the tensor itself. Its claimed proof uses the Euclidean prices and Strassen's spectral theorem." },
+        { short: "Adelic comparison", title: "Adelic comparison theorem for tensors", level: "node", strand: "Both strands", claimed: true, state: { show: "concepts,statements,conjectures,theories", node: "t|ant:adelic-comparison-theorem" },
+          text: "Here the two strands meet. The claimed theorem compares a geometric functional, built from Euclidean prices, with local functionals at all places of a number field, an extension of the product formula to tensors. Its claimed proof uses the two-error bound, the Euclidean prices, Strassen's theorem and the product formula." },
+        { short: "The theory", title: "Arithmetic tensor geometry", level: "node", strand: "Both strands", claimed: true, state: { show: "concepts,statements,conjectures,theories", node: "y|dio:arithmetic-tensor-geometry" },
+          text: "The two-error bound and the adelic comparison theorem are the central results of the theory: Euclidean tensor geometry extended to tensors over number fields. Manuscripts of an unnamed internal OpenAI model, December 2026; no expert has checked the proofs yet." },
+        { short: "GRH, abc, Schanuel", title: "What is claimed from it", level: "relation", strand: "Uses of the theory", claimed: true, state: { show: "statements,conjectures", node: "t|ant:adelic-comparison-theorem", ndir: "out", via: "proof" },
+          text: "Claimed proofs of the generalized Riemann hypothesis, the abc conjecture and Schanuel's conjecture use the adelic comparison theorem. On the map a statement whose proofs are all only claimed, not yet confirmed by experts, carries a white centre." },
+        { short: "If GRH holds", title: "Proved if the generalized Riemann hypothesis holds", level: "relation", strand: "Uses of the theory", claimed: true, state: { show: "statements,conjectures", node: "t|ar:generalized-riemann-hypothesis", ndir: "out", via: "proof" },
+          text: "Many statements are proved under the generalized Riemann hypothesis: Artin's conjecture on primitive roots (Hooley, 1967) and a square-root error term in the Chebotarev density theorem (Lagarias and Odlyzko, 1977), among others. They would become theorems only once a proof of the hypothesis is confirmed." },
       ] },
     // highlights as one list (user, 17 November 2026: "Highlights als Liste, die Knoten werden nicht mehr einzeln aufgeführt sondern
     // müssen in der Karte angeklickt werden"); members the eight highlights chosen in todo B156, task K6, since todo B591.5 the
@@ -303,7 +350,7 @@ window.COLLECTIONS = {
     // Interesting The Riemann hypothesis (im Plural, auch GRH), zeigt die beiden Sätze und alle Sätze, deren Beweis sie
     // verwenden, mit Pfeilen"): computed (rule centralUsers of tests/collection-rules.js), so that it grows with the conditional
     // proofs of todo B610.5; the groups of the former list assumes-rh, one per hypothesis. Not offered in Explore since todo
-    // B1047 (two lists in its place, below); it stays for the path riemann-hypotheses-path and older addresses
+    // B1047 (two lists in its place, below); it stays for older addresses
     { id: "riemann-hypotheses", kind: "list", group: "interesting", hidden: true, origin: "computed", title: "The Riemann hypotheses", short: "Riemann hypotheses", line: "The Riemann hypotheses and the statements proved under them",
       rule: "The Riemann hypothesis and the generalized Riemann hypotheses, every statement with a proof whose premises name one of them, and the statements with the tag assumes-rh.",
       text: "The Riemann hypothesis, its generalizations, and the statements whose known proof assumes one of them; arrows lead from each hypothesis to the statements whose proof uses it.",

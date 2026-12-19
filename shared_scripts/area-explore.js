@@ -51,7 +51,13 @@
     const C = window.COLLECTIONS || { groups: [], items: [] };
     const host = svg.parentNode;
     // the paths (todo B994.3, area-tour.js): the state of a path is in the address
-    const TOUR = window.AREA_TOUR.create({ host, writeHash: () => api.writeHash(), esc, richHtml, item: (id) => collectionIndex().items.get(id) });
+    // kindOf: the kind of the node of a stop for the shape before its short name (todo B1397, decision 1 a)
+    const kindOf = (key) => {
+      const x = window.AREA_DATA.get().lookupAny(key), e = x && x.e, l = String(key).charAt(0);
+      if (!e) return null;
+      return l === "c" ? "concept" : l === "m" ? "method" : l === "y" ? (e.kind === "program" ? "program" : "theory") : e.kind === "conjecture" ? "conjecture" : "theorem";
+    };
+    const TOUR = window.AREA_TOUR.create({ host, svg, writeHash: () => api.writeHash(), esc, richHtml, item: (id) => collectionIndex().items.get(id), kindOf });
 
     // ------------------------------------------------------------ state
     const EX = { panel: false, openEntry: null };

@@ -66,3 +66,19 @@ header.leiste .nur-listen { display: inline-flex; gap: 6px; align-items: center;
 .tour-leiste .tl-nav button { border: 1px solid var(--c-control-edge); background: #fff; border-radius: 4px; padding: 1px 10px; font: inherit; color: var(--c-control); cursor: pointer; }
 .tour-leiste .tl-nav button:disabled { color: var(--c-quiet); cursor: default; }
 .tour-leiste .tl-zahl { font-size: var(--fs-grey); color: var(--c-grey-line); }
+/* stops with the shape of their node, short name, check mark, strands and the line to claimed results (todo B1397, decisions 1 a, 3, 4) */
+.tour-leiste .tl-form { margin-right: 3px; }
+.tour-leiste .tl-stufe.ab:not(.an) { color: var(--c-grey-line); }
+.tour-leiste .tl-haken { margin-left: 3px; }
+.tour-leiste .tl-strang { margin-left: 8px; font-size: var(--fs-grey); color: var(--c-grey-line); }
+.tour-leiste .tl-strang:first-child { margin-left: 0; }
+.tour-leiste .tl-strang::after { content: ":"; }
+.tour-leiste .tl-grenze { font-size: var(--fs-grey); color: var(--c-grey-line); font-style: italic; }
+.tour-leiste .tl-fortschritt { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; font-size: var(--fs-grey); }
+.tour-leiste .tl-ab { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.tour-leiste .tl-stand { color: var(--c-grey-line); }
+.tour-leiste .tl-stand.fertig { color: var(--c-title); font-weight: 600; }
+/* the trail through the earlier node-level stops (area-tour-dim.js) */
+.graph svg.tour-spur { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: visible; }
+.graph svg.tour-spur polyline { fill: none; stroke: var(--c-control); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: .7; }
+.graph svg.tour-spur circle { fill: var(--c-control); opacity: .7; }

@@ -2186,3 +2186,8 @@ a.lp-stelle-link:hover { text-decoration: underline; }
 .graph .lokator-karte .lk-schleier { fill: rgba(251, 248, 242, .55); }
 .graph .lokator-karte .lk-rahmen { fill: none; stroke: #3b342c; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 .graph .lokator-karte .lk-umriss { fill: none; stroke: #3b342c; stroke-width: 1.3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+
+/* a node-level stop of a path (todo B1397, decision 2 a): the nodes outside the stop and its neighbouring stops are pale and
+   without names (area-tour-dim.js; classes tour-dim on the svg, tour-out on the nodes, of-tour-out on the copies of names) */
+.area-graph.tour-dim :is(g.mk-knoten, g.zknoten, g.em-methode, g.knoten).tour-out { opacity: var(--blass); }
+.area-graph.tour-dim .tour-out > text:not(.symbol), .area-graph.tour-dim .of-tour-out text:not(.symbol) { display: none !important; }
